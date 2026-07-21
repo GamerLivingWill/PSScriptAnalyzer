@@ -1,0 +1,65 @@
+---
+description: Documentation conventions for PSScriptAnalyzer rules in docs/Rules
+globs: docs/Rules/**/*
+alwaysApply: false
+---
+
+# PSScriptAnalyzer Rule Documentation Conventions
+
+Rule docs live in `docs/Rules/`. Each rule requires two updates when adding a new rule.
+
+## 1. Table entry in docs/Rules/README.md
+
+Add a row to the rules table (keep alphabetical order within severity groups):
+
+```markdown
+| [MyRuleName](./MyRuleName.md) | Warning | Yes | |
+```
+
+Columns: Rule name (linked), Severity, Enabled by default, Configurable.
+
+## 2. Rule markdown file: docs/Rules/MyRuleName.md
+
+```markdown
+---
+description: Short description for Microsoft docs
+ms.date: MM/DD/YYYY
+ms.topic: reference
+title: MyRuleName
+---
+# MyRuleName
+
+**Severity Level: Warning**
+
+## Description
+
+What the rule checks and why it matters.
+
+## How to Fix
+
+Concrete remediation steps.
+
+## Example
+
+### Wrong
+
+\`\`\`powershell
+# bad example
+\`\`\`
+
+### Correct
+
+\`\`\`powershell
+# good example
+\`\`\`
+```
+
+## When docs are not needed
+
+Test-only changes, bug fixes with no behavior change, and internal refactors do **not** require doc updates. State this explicitly in the PR description.
+
+## Do not
+
+- Edit `ms.date` on unrelated rules
+- Remove table entries for active rules
+- Duplicate content from [Microsoft Learn](https://learn.microsoft.com/powershell/utility-modules/psscriptanalyzer/rules/readme) — link instead

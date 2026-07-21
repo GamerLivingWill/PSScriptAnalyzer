@@ -1,0 +1,64 @@
+---
+description: Pester test conventions for PSScriptAnalyzer rule tests
+globs: Tests/Rules/**/*.tests.ps1
+alwaysApply: false
+---
+
+# PSScriptAnalyzer Pester Test Conventions
+
+Rule tests live in `Tests/Rules/<RuleName>.tests.ps1`. Use **Pester 5.x** (5.7.1 pinned in CI). Pester 6 breaks discovery.
+
+## File template
+
+```powershell
+# Copyright (c) Microsoft Corporation. All rights reserved.
+# Licensed under the MIT License.
+
+BeforeAll {
+    $ruleName = 'PS<RuleClassName>'
+}
+
+Describe '<RuleClassName>' {
+    Context 'When there are violations' {
+        It 'flags ...' {
+            $violations = Invoke-ScriptAnalyzer -ScriptDefinition $scriptDefinition -IncludeRule @($ruleName)
+            $violations.Count | Should -Be 1
+            $violations[0].Severity | Should -Be 'Warning'
+            $violations[0].RuleName | Should -Be $ruleName
+        }
+    }
+
+    Context 'When there are no violations' {
+        It 'returns no violations' {
+            $violations.Count | Should -Be 0
+        }
+    }
+}
+```
+
+## Required coverage
+
+Every rule test file must include:
+
+1. **Positive cases** — code that should trigger the rule
+2. **Negative cases** — safe code that must not trigger the rule
+3. **Severity assertion** — `$violations[0].Severity | Should -Be '...'`
+4. **Rule name assertion** — `$violations[0].RuleName | Should -Be $ruleName`
+
+Prefer `-TestCases` for data-driven scenarios instead of duplicated `It` blocks.
+
+## Running tests
+
+```powershell
+# Single file (use during development)
+Invoke-Pester -Path .\Tests\Rules\<RuleName>.tests.ps1 -CI
+
+# Full suite (before PR)
+.\build.ps1 -Test
+```
+
+## Do not
+
+- Use Pester 6-only syntax (`-Pending`, etc.)
+- Test via file path when `-ScriptDefinition` suffices for unit tests
+- Hardcode rule messages without checking they match `Strings.resx` output

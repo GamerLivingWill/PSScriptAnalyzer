@@ -1,0 +1,44 @@
+---
+description: C# IScriptRule conventions for PSScriptAnalyzer built-in rules
+globs: Rules/**/*.cs
+alwaysApply: false
+---
+
+# PSScriptAnalyzer C# Rule Conventions
+
+Rules live in `Rules/` as classes implementing `IScriptRule` in namespace `Microsoft.Windows.PowerShell.ScriptAnalyzer.BuiltinRules`.
+
+## Required structure
+
+```csharp
+#if !CORECLR
+[Export(typeof(IScriptRule))]
+#endif
+public class MyRuleName : IScriptRule
+{
+    public IEnumerable<DiagnosticRecord> AnalyzeScript(...)
+
+    public string GetCommonName() => Strings.MyRuleNameCommonName;
+    public string GetDescription() => Strings.MyRuleNameDescription;
+    public string GetSourceName() => Strings.MyRuleNameName;
+}
+```
+
+## Naming
+
+- Class name: PascalCase, matches rule doc filename (e.g. `AvoidReservedWordsAsFunctionNames`)
+- Rule ID exposed to users: `PS` + class name (e.g. `PSAvoidReservedWordsAsFunctionNames`)
+- User-facing strings: add entries to `Rules/Strings.resx` and use `Strings.*` — never hardcode messages in AnalyzeScript
+
+## Analysis patterns
+
+- Use PowerShell AST types from `System.Management.Automation.Language`
+- Prefer `StringComparer.OrdinalIgnoreCase` for identifier comparisons
+- Return `DiagnosticRecord` with correct `Severity` (`Warning`, `Error`, `Information`)
+- Set `Extent` to the smallest meaningful span (usually the offending token)
+
+## Do not
+
+- Add rules without corresponding Pester tests in `Tests/Rules/`
+- Skip `Strings.resx` entries (breaks localization and doc generation)
+- Use `#if CORECLR` blocks incorrectly — follow neighboring rules for the pattern

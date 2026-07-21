@@ -1,0 +1,47 @@
+name: Contributor Gate
+
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [ demo/contributor-kit, main ]
+  push:
+    branches: [ demo/contributor-kit ]
+
+jobs:
+  contributor-gate:
+    name: build-and-test
+    runs-on: windows-latest
+    env:
+      DOTNET_NOLOGO: true
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+          cache: true
+          cache-dependency-path: '**/*.csproj'
+
+      - name: Install Pester 5.7.1
+        shell: pwsh
+        run: |
+          Set-PSRepository PSGallery -InstallationPolicy Trusted
+          Install-Module Pester -RequiredVersion 5.7.1 -Force -Scope CurrentUser -SkipPublisherCheck
+
+      - name: Build
+        shell: pwsh
+        run: ./build.ps1 -Configuration Release -Verbose
+
+      - name: Test
+        shell: pwsh
+        run: ./build.ps1 -Test -Verbose
+
+      - name: Upload test results
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: contributor-gate-test-results
+          path: testResults.xml
