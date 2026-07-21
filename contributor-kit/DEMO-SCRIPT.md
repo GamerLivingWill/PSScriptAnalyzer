@@ -45,6 +45,10 @@ Hooks (local) ═══ CI (contributor-gate.yml)
 | Scoped TASK.md | Bounded context — agent can't wander |
 | Pester 5.7.1 pin | Upstream compatibility (Pester 6 breaks discovery) |
 
+**Interview one-liner (checkpoint):**
+
+> Rules teach, the skill sequences, hooks accelerate, CI guarantees. One kit, four enforcement points — not four separate tools.
+
 **What I skipped:** Full codebase embedding, SDK automation in CI, auto-merge.
 
 ---

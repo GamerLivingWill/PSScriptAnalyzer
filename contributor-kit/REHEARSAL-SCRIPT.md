@@ -118,10 +118,12 @@ QA test plan ──┼── Skill (step 0, before code)
 ### Say (≈1 min)
 
 > One thing I learned during rehearsal: **Pester version matters**. Upstream pins 5.7.1. Pester 6 breaks test discovery on two files. CI and the skill both call that out.
+>
+> **Rules teach, the skill sequences, hooks accelerate, CI guarantees. One kit, four enforcement points — not four separate tools.**
 
 ### Checkpoint ✓
 
-Interviewer could explain rules vs skill vs hooks vs CI without you prompting.
+Delivered the interview one-liner. Interviewer could explain rules vs skill vs hooks vs CI without you prompting.
 
 ### Pivot (if over 10:00)
 
