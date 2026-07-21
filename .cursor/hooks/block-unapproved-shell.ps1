@@ -10,16 +10,16 @@ if ([string]::IsNullOrWhiteSpace($stdin)) {
 }
 
 try {
-    $input = $stdin | ConvertFrom-Json
+    $payload = $stdin | ConvertFrom-Json
 }
 catch {
     Write-Output '{"permission":"allow"}'
     exit 0
 }
 
-$command = [string]$input.command
+$command = [string]$payload.command
 if ([string]::IsNullOrWhiteSpace($command)) {
-    Write-Output '{"permission":"allow"}'
+    Write-Output '{"permission":"ask"}'
     exit 0
 }
 
