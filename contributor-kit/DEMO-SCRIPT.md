@@ -1,5 +1,8 @@
 # 45-Minute Demo Script — PSScriptAnalyzer Contributor Kit
 
+> **Rehearsing?** Use the full speaking script: [REHEARSAL-SCRIPT.md](./REHEARSAL-SCRIPT.md)  
+> This file is the day-of cheat sheet.
+
 ## Before the session
 
 - [ ] Open `C:\Users\willa\Projects\PSScriptAnalyzer` in Cursor on branch `demo/contributor-kit`
