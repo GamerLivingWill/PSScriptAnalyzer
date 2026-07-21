@@ -145,3 +145,26 @@ Describe 'AvoidReservedWordsAsFunctionNames' {
 		}
 	}
 }
+
+Describe 'AvoidReservedWordsAsFunctionNames filter keyword' {
+	Context 'When filter functions use reserved words' {
+		It 'flags filter named "<_>" as a violation' -TestCases @('while', 'process') {
+			$scriptDefinition = "filter $_ { 'test' }"
+			$violations = Invoke-ScriptAnalyzer -ScriptDefinition $scriptDefinition -IncludeRule @($ruleName)
+
+			$violations.Count | Should -Be 1
+			$violations[0].Severity | Should -Be 'Warning'
+			$violations[0].RuleName | Should -Be $ruleName
+			$violations[0].Message | Should -Be "The reserved word '$_' was used as a function name. This should be avoided."
+			$violations[0].Extent.Text | Should -Be $_
+		}
+	}
+
+	Context 'When filter functions use safe names' {
+		It 'does not flag filter Get-Stuff' {
+			$scriptDefinition = "filter Get-Stuff { 'test' }"
+			$violations = Invoke-ScriptAnalyzer -ScriptDefinition $scriptDefinition -IncludeRule @($ruleName)
+			$violations.Count | Should -Be 0
+		}
+	}
+}
